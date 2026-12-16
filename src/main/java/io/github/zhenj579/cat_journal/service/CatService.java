@@ -15,6 +15,7 @@ public class CatService {
     public Long createCat(CreateCatRequest createCatRequest) {
         CatEntity catEntity = CatEntity.builder()
                 .name(createCatRequest.name())
+                .birthday(createCatRequest.birthday())
                 .build();
 
         return catRepository.save(catEntity).getId();

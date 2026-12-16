@@ -9,6 +9,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -25,8 +27,8 @@ class CatServiceTest {
 
     @Test
     void givenCreateCatRequest_WhenCreateCat_ThenCatShouldBeSavedInRepository() {
-        CreateCatRequest createCatRequest = new CreateCatRequest("Hoji");
-        CatEntity sampleCatEntity = CatEntity.builder().id(1L).name("Hoji").build();
+        CreateCatRequest createCatRequest = new CreateCatRequest("Hoji", LocalDate.of(2001, 12, 26));
+        CatEntity sampleCatEntity = CatEntity.builder().id(1L).name("Hoji").birthday(LocalDate.of(2001, 12, 26)).build();
 
         when(catRepository.save(any(CatEntity.class)))
                 .thenReturn(sampleCatEntity);
@@ -35,6 +37,7 @@ class CatServiceTest {
 
         assertEquals(sampleCatEntity.getId(), catId);
         assertEquals(sampleCatEntity.getName(), createCatRequest.name());
+        assertEquals(sampleCatEntity.getBirthday(), createCatRequest.birthday());
         verify(catRepository).save(any(CatEntity.class));
     }
 }

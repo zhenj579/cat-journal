@@ -35,7 +35,8 @@ class CatControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                     {
-                        "name": "Hoji"
+                        "name": "Hoji",
+                        "birthday": "2001-12-26"
                     }
                        """))
                 .andExpect(status().isCreated())
